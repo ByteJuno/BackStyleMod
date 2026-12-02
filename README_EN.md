@@ -2,6 +2,10 @@
 
 [简体中文](README.md) | **English**
 
+An LSPosed module for ColorOS / OPPO / OnePlus that replaces the side-swipe back arrow's "droplet" with a customizable **vertical pill** (size, opacity, and Gaussian blur) and supports **long-swiping to open Smart Sidebar**.
+
+This fork adds **home-screen edge gesture support**, **hiding the Smart Sidebar floating handle**, and a **tablet build** — letting you hide the stock sidebar handle while still opening Smart Sidebar via a long edge swipe anywhere, including on the home screen.
+
 > **This is a fork, not the original project.** Original author: **[sakurakingfifth-debug](https://github.com/sakurakingfifth-debug)**,
 > upstream repository: [sakurakingfifth-debug/BackStyleMod](https://github.com/sakurakingfifth-debug/BackStyleMod) (MIT License).
 >

@@ -2,6 +2,10 @@
 
 **简体中文** | [English](README_EN.md)
 
+面向 ColorOS / OPPO / OnePlus 的 LSPosed 模块：将侧滑返回箭头背后的「水滴」替换为可自定义尺寸、透明度与背景模糊的**竖向胶囊**，并支持**侧滑长按呼出智能侧边栏**。
+
+本 fork 在上游基础上新增：**桌面也能触发侧滑返回/长滑侧边栏**、**隐藏智能侧边栏浮标**与**平板适配**（实现隐藏系统浮标后，在任意界面含桌面都能通过侧滑长按呼出侧边栏）。
+
 > **这是 fork，不是原项目。** 原作者 **[sakurakingfifth-debug](https://github.com/sakurakingfifth-debug)**，
 > 上游 [sakurakingfifth-debug/BackStyleMod](https://github.com/sakurakingfifth-debug/BackStyleMod)，MIT 许可。
 >
