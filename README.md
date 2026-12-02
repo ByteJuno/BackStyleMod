@@ -1,5 +1,7 @@
 # 返回样式 · BackStyleMod（fork）
 
+**简体中文** | [English](README_EN.md)
+
 > **这是 fork，不是原项目。** 原作者 **[sakurakingfifth-debug](https://github.com/sakurakingfifth-debug)**，
 > 上游 [sakurakingfifth-debug/BackStyleMod](https://github.com/sakurakingfifth-debug/BackStyleMod)，MIT 许可。
 >
