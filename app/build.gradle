@@ -11,7 +11,7 @@ android {
         applicationId = 'com.panl.hook.backstyle'
         minSdk = 34
         targetSdk = 37
-        versionCode = 72
+        versionCode = 73
         versionName = '7.1'
     }
 

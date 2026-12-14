@@ -205,6 +205,7 @@ public class MainHook implements IXposedHookLoadPackage {
     private static int sGeoBg;
     /** 已排队的呼出任务（手势结束时撤销） */
     private static Runnable sSidebarTask;
+    private static View sSidebarTimerView;
     /**
      * 不能写成 static final Handler = new Handler(Looper.getMainLooper())：
      * 模块类是在 handleLoadPackage 阶段加载的，那时 SystemUI 的主线程 Looper 还没准备好，
@@ -309,8 +310,46 @@ public class MainHook implements IXposedHookLoadPackage {
         if (!"com.android.systemui".equals(lpp.packageName)) return;
 
         boolean oplus = hookOplus(lpp);
-        if (!oplus) hookAosp(lpp);
+        NativeBackHooks.install(lpp.classLoader);
         DeskBackHooks.hookSystemUi(lpp);
+    }
+
+    static void refreshConfigForNative(View v) {
+        refreshConfig(v);
+    }
+
+    static float getScale() {
+        return sScale;
+    }
+
+    static float getPillH() {
+        return sPillH;
+    }
+
+    static float getWidthRatio() {
+        return sWidthRatio;
+    }
+
+    static float getInsetDp() {
+        return sInsetDp;
+    }
+
+    static float getAlpha() {
+        return sAlpha;
+    }
+
+    static boolean isSidebarEnabled() {
+        return sSidebarOn;
+    }
+
+    static long getSidebarHoldMs() {
+        return sSidebarHoldMs;
+    }
+
+    private static boolean isViewOwnerThread(View v) {
+        if (v == null) return false;
+        Handler h = v.getHandler();
+        return h != null && h.getLooper() == Looper.myLooper();
     }
 
     // ======================= Oplus（这台机器） =======================
@@ -339,30 +378,37 @@ public class MainHook implements IXposedHookLoadPackage {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam p) {
                     View v = (View) p.thisObject;
-                    if (!loggedOnDraw) {
-                        loggedOnDraw = true;
-                        XposedBridge.log(TAG + ": onDraw 首次回调 — 视图 " + v.getWidth()
-                                + "x" + v.getHeight() + ", 可见 " + v.getVisibility());
-                    }
-                    try {
-                        suppressBlob(v);
-                    } catch (Throwable t) {
-                        if (!loggedDrawError) {
-                            loggedDrawError = true;
-                            XposedBridge.log(TAG + ": 清空原形状出错 — " + t);
+                    if (!isViewOwnerThread(v)) return;
+                    synchronized (MainHook.class) {
+                        if (!loggedOnDraw) {
+                            loggedOnDraw = true;
+                            XposedBridge.log(TAG + ": onDraw 首次回调 — 视图 " + v.getWidth()
+                                    + "x" + v.getHeight() + ", 可见 " + v.getVisibility());
                         }
-                    }
-                    // 面板打开期间连系统的箭头也不画，整帧跳过
-                    if (sSidebarOpen && android.os.SystemClock.uptimeMillis() - sSidebarOpenAt < 15000L) {
-                        p.setResult(null);
-                        return;
-                    }
-                    try {
-                        drawPill(v, (Canvas) p.args[0]);
-                    } catch (Throwable t) {
-                        if (!loggedDrawError) {
-                            loggedDrawError = true;
-                            XposedBridge.log(TAG + ": 画胶囊出错 — " + t);
+                        try {
+                            suppressBlob(v);
+                        } catch (Throwable t) {
+                            if (!loggedDrawError) {
+                                loggedDrawError = true;
+                                XposedBridge.log(TAG + ": 清空原形状出错 — " + t);
+                            }
+                        }
+                        // 面板打开期间连系统的箭头也不画，整帧跳过
+                        if (sSidebarOpen && android.os.SystemClock.uptimeMillis() - sSidebarOpenAt < 15000L) {
+                            p.setResult(null);
+                            return;
+                        }
+                        Canvas canvas = (Canvas) p.args[0];
+                        int save = canvas.save();
+                        try {
+                            drawPill(v, canvas);
+                        } catch (Throwable t) {
+                            if (!loggedDrawError) {
+                                loggedDrawError = true;
+                                XposedBridge.log(TAG + ": 画胶囊出错 — " + t);
+                            }
+                        } finally {
+                            canvas.restoreToCount(save);
                         }
                     }
                 }
@@ -1026,7 +1072,14 @@ public class MainHook implements IXposedHookLoadPackage {
             }
         };
         sSidebarTask = r;
-        mainHandler().postDelayed(r, sSidebarHoldMs);
+        View targetView = sGeoView;
+        if (targetView != null && isViewOwnerThread(targetView)) {
+            sSidebarTimerView = targetView;
+            targetView.postDelayed(r, sSidebarHoldMs);
+        } else {
+            sSidebarTimerView = null;
+            mainHandler().postDelayed(r, sSidebarHoldMs);
+        }
     }
 
     /**
@@ -1042,6 +1095,10 @@ public class MainHook implements IXposedHookLoadPackage {
 
     private static void cancelSidebarTimer() {
         if (sSidebarTask != null) {
+            if (sSidebarTimerView != null) {
+                sSidebarTimerView.removeCallbacks(sSidebarTask);
+                sSidebarTimerView = null;
+            }
             mainHandler().removeCallbacks(sSidebarTask);
             sSidebarTask = null;
         }
