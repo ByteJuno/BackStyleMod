@@ -1,7 +1,7 @@
 <resources>
     <!-- English -->
     <string name="app_name">Back Style</string>
-    <string name="desc">Replaces the background of the gesture back arrow with a vertical pill (System UI)</string>
+    <string name="desc">Replaces the background of the gesture back arrow with a vertical pill (System UI, Launcher &amp; Smart Sidebar)</string>
 
     <string name="title_capsule">Back Pill</string>
 
@@ -22,12 +22,18 @@
     <string name="desc_sidebar">Keep dragging the back gesture to open the smart sidebar</string>
     <string name="label_sidebar_time">Hold duration</string>
 
+    <string name="group_extra">Launcher &amp; Sidebar</string>
+    <string name="label_desk_back">Enable back gesture on Launcher</string>
+    <string name="desc_desk_back">Clears full-screen gesture exclusion and back restrictions on home screen (scope: Launcher)</string>
+    <string name="label_floatbar_hide">Hide Smart Sidebar floating bar</string>
+    <string name="desc_floatbar_hide">Prevents the floating handle bar from appearing (scope: Smart Sidebar)</string>
+
     <string name="group_action">Actions</string>
     <string name="hint_realtime">Changes are written to system settings immediately. Just swipe back once — no restart needed.</string>
     <string name="btn_kill_systemui">Force stop System UI</string>
     <string name="toast_kill_ok">Stop command sent, System UI will restart by itself</string>
     <string name="toast_kill_fail">Failed. Make sure root access is granted</string>
-    <string name="footer">com.panl.hook.backstyle · Enable the module in LSPosed and check “System UI”</string>
+    <string name="footer">com.panl.hook.backstyle · Enable in LSPosed and check System UI, Launcher, and Smart Sidebar</string>
     <string name="toast_write_fail">Write failed. Make sure root access is granted</string>
 
     <!-- custom duration -->

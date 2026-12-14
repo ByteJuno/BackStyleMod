@@ -9,7 +9,7 @@ This fork adds **home-screen edge gesture support**, **hiding the Smart Sidebar 
 > **This is a fork, not the original project.** Original author: **[sakurakingfifth-debug](https://github.com/sakurakingfifth-debug)**,
 > upstream repository: [sakurakingfifth-debug/BackStyleMod](https://github.com/sakurakingfifth-debug/BackStyleMod) (MIT License).
 >
-> Maintained by [ByteJuno](https://github.com/ByteJuno). **No upstream source under `app/` has been modified** — this fork adds several standalone patches.
+> Maintained by [ByteJuno](https://github.com/ByteJuno). Starting with v7.1, fork patches are integrated directly on top of the upstream source under [`app/`](app/), and the legacy `smali-patch/` directory is kept as an archive.
 > See [NOTICE.md](NOTICE.md) for full attribution details.
 
 **Downloads**: <https://github.com/ByteJuno/BackStyleMod/releases> — use `-phone` for phones and `-tablet` for tablets.
@@ -62,17 +62,24 @@ adb uninstall com.panl.hook.backstyle      # Required due to different signing k
 
 ## Implementation
 
-Patches are maintained as an `apktool` disassembly project under [`smali-patch/`](smali-patch/) (started before upstream went open-source).
+Starting with v7.1, all fork patches ([`DeskBackHooks`](app/src/main/java/com/panl/hook/backstyle/DeskBackHooks.java), [`FloatBarHooks`](app/src/main/java/com/panl/hook/backstyle/FloatBarHooks.java), settings toggles, and [`NativeBackHooks`](app/src/main/java/com/panl/hook/backstyle/NativeBackHooks.java) on `tablet`) live in the upstream 6.5 Java/Kotlin codebase under [`app/`](app/). The earlier `apktool` disassembly project based on v5.6 remains under [`smali-patch/`](smali-patch/) as a historical archive.
 See [`smali-patch/README.md`](smali-patch/README.md) and [`smali-patch/docs/FINDINGS.md`](smali-patch/docs/FINDINGS.md) (in Chinese) for reverse-engineering notes, pitfalls, and build commands.
 
 Two branches build two APKs:
 
 | Branch | Release asset | Description |
 |---|---|---|
-| `main` | `backstyle-7.0-phone.apk` | Phone build |
-| [`tablet`](../../tree/tablet) | `backstyle-7.0-tablet.apk` | Tablet build — adds `NativeBackGesture` / `NativeBackHook` / `NativeSidebarBridge` and GestureUI thread-gating fixes |
+| `main` | `backstyle-7.1-phone.apk` | Phone build (`versionCode` 72) |
+| [`tablet`](../../tree/tablet) | `backstyle-7.1-tablet.apk` | Tablet build (`versionCode` 73) — adds `NativeBackHooks` native back / sidebar bridge and GestureUI thread gating |
 
 ## Fork Changelog
+
+### 7.1
+- Migrated all fork patches from the legacy v5.6 `smali-patch/` project to the upstream v6.5 Java/Kotlin source under `app/`, inheriting the `suppressBlob()` reflection fix for ART-inlined `BaseBezierCalculator.getPath()` on ColorOS 17 / Android 17
+- Fixed Smart Sidebar handle hiding on R8-obfuscated `SmartSideBar 17.13.0` (`FloatBarMainView.R(IZZZ)V`) via method-signature matching (`(int, boolean, boolean, boolean)` / `(boolean, boolean, boolean, int)`)
+- Added settings UI toggles for home-screen back gesture and Smart Sidebar floating bar hiding across all 5 locales, and fixed Launcher / SystemUI package scoping
+- Ported `NativeBackHooks` (`BackPanel` / `BackPanelController` + `NativeSidebarBridge`) and GestureUI thread gating to `app/` on the `tablet` branch
+- Bumped version to `7.1` (`versionCode` 72 for phone, 73 for tablet)
 
 ### 7.0
 - Added **Back gesture on the Home screen** (`backstyle_desk_back`)

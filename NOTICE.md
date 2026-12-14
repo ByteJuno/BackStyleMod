@@ -12,7 +12,7 @@ PUI 设置页、五语言、长滑呼出智能侧边栏 —— 都是上游作�
 
 ## 本 fork 增加了什么
 
-由 **ByteJuno** 维护，只做加法，不改动 `app/` 下的上游源码：
+由 **ByteJuno** 维护，在 `app/` 上游源码基础上集成额外补丁。
 
 | 功能 | 设置项 | 说明 |
 |---|---|---|
@@ -23,11 +23,8 @@ PUI 设置页、五语言、长滑呼出智能侧边栏 —— 都是上游作�
 
 ## 代码形态
 
-上游 `app/` 是 Kotlin/Java + Gradle 工程；本 fork 的改动是在**上游 5.6 的官方 APK** 上做的
-apktool 反编译补丁，因为起步时上游源码尚未公开。补丁工程放在 [`smali-patch/`](smali-patch/)，
-与上游源码并存、互不覆盖。
-
-后续若有精力，这两个功能应当以上游源码的形式重新实现并回提 PR，届时 `smali-patch/` 可整体移除。
+上游 `app/` 是 Kotlin/Java + Gradle 工程；本 fork 早期补丁是在**上游 5.6 的官方 APK** 上做的
+apktool 反编译补丁（保留在 [`smali-patch/`](smali-patch/) 作历史存档）。自 **v7.1** 起，所有 fork 功能已完整迁移回 `app/` 下的 Java/Kotlin 源码并基于上游 6.5 构建。
 
 ## LSPosed 作用域
 

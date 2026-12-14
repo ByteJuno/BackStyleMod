@@ -1,7 +1,7 @@
 <resources>
     <!-- 한국어 -->
     <string name="app_name">뒤로가기 스타일</string>
-    <string name="desc">스와이프 뒤로가기 화살표의 배경을 세로 캡슐로 바꿉니다 (시스템 UI 적용)</string>
+    <string name="desc">스와이프 뒤로가기 화살표의 배경을 세로 캡슐로 바꿉니다 (시스템 UI·런처·스마트 사이드바 지원)</string>
 
     <string name="title_capsule">뒤로가기 캡슐</string>
 
@@ -22,12 +22,18 @@
     <string name="desc_sidebar">뒤로가기 제스처를 계속 끌어 스마트 사이드바를 엽니다</string>
     <string name="label_sidebar_time">길게 누르는 시간</string>
 
+    <string name="group_extra">홈 화면 및 사이드바</string>
+    <string name="label_desk_back">홈 화면에서도 뒤로가기 제스처 사용</string>
+    <string name="desc_desk_back">홈 화면의 전체 화면 제스처 제외 영역과 뒤로가기 제한을 해제합니다 (런처 체크 필요)</string>
+    <string name="label_floatbar_hide">스마트 사이드바 플로팅 바 숨기기</string>
+    <string name="desc_floatbar_hide">접힌 뒤에도 플로팅 바가 나타나지 않도록 합니다 (스마트 사이드바 체크 필요)</string>
+
     <string name="group_action">작업</string>
     <string name="hint_realtime">변경 사항은 즉시 시스템 설정에 기록됩니다. 뒤로가기를 한 번 스와이프하면 적용되며 재시작이 필요 없습니다.</string>
     <string name="btn_kill_systemui">시스템 UI 강제 종료</string>
     <string name="toast_kill_ok">종료 명령을 보냈습니다. 시스템 UI가 자동으로 다시 시작됩니다</string>
     <string name="toast_kill_fail">실행에 실패했습니다. root 권한이 허용되었는지 확인하세요</string>
-    <string name="footer">com.panl.hook.backstyle · LSPosed에서 모듈을 활성화하고 「시스템 UI」를 선택하세요</string>
+    <string name="footer">com.panl.hook.backstyle · LSPosed에서 활성화하고 시스템 UI, 런처, 스마트 사이드바를 선택하세요</string>
     <string name="toast_write_fail">기록에 실패했습니다. root 권한이 허용되었는지 확인하세요</string>
 
     <!-- 사용자 지정 시간 -->
