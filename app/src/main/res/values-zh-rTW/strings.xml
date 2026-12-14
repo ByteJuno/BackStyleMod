@@ -1,7 +1,7 @@
 <resources>
     <!-- 繁體中文 -->
     <string name="app_name">返回樣式</string>
-    <string name="desc">把側滑返回箭頭的背景改成縱向小橢圓 / 膠囊（作用於系統介面）</string>
+    <string name="desc">把側滑返回箭頭的背景改成縱向小橢圓 / 膠囊（作用於系統介面、桌面與智慧側邊欄）</string>
 
     <string name="title_capsule">返回膠囊</string>
 
@@ -22,12 +22,18 @@
     <string name="desc_sidebar">持續拖曳返回手勢呼出智慧側邊欄</string>
     <string name="label_sidebar_time">長滑時長</string>
 
+    <string name="group_extra">桌面與側邊欄</string>
+    <string name="label_desk_back">桌面也能用返回手勢</string>
+    <string name="desc_desk_back">清除桌面焦點下的全螢幕手勢排除區與返回限制（需勾選「桌面」）</string>
+    <string name="label_floatbar_hide">隱藏智慧側邊欄浮標</string>
+    <string name="desc_floatbar_hide">收起後不再殘留浮標（需勾選「智慧側邊欄」）</string>
+
     <string name="group_action">操作</string>
     <string name="hint_realtime">改動會即時寫入系統設定，滑一下返回就能看到效果，不用重新啟動。</string>
     <string name="btn_kill_systemui">強制停止系統介面</string>
     <string name="toast_kill_ok">已送出停止指令，系統介面會自動重新啟動</string>
     <string name="toast_kill_fail">執行失敗，請確認已授予 root</string>
-    <string name="footer">com.panl.hook.backstyle · 需要在 LSPosed 裡啟用並勾選「系統介面」</string>
+    <string name="footer">com.panl.hook.backstyle · 需要在 LSPosed 裡啟用並勾選「系統介面」「桌面」「智慧側邊欄」</string>
     <string name="toast_write_fail">寫入失敗，請確認已授予 root 權限</string>
 
     <!-- 自訂時長 -->

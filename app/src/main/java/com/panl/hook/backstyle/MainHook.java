@@ -287,6 +287,7 @@ public class MainHook implements IXposedHookLoadPackage {
             sAlpha = alphaPct / 100f;
             sPillH = clamp(android.provider.Settings.Global.getFloat(cr, KEY_HEIGHT, PILL_H),
                     1.0f, 8.0f);
+            DeskBackHooks.refreshFromContext(v.getContext());
         } catch (Throwable ignored) {
         }
     }
@@ -297,10 +298,19 @@ public class MainHook implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpp) {
+        if ("com.android.launcher".equals(lpp.packageName)) {
+            DeskBackHooks.hookLauncher(lpp);
+            return;
+        }
+        if (SIDEBAR_PKG.equals(lpp.packageName)) {
+            FloatBarHooks.hookSmartSidebar(lpp);
+            return;
+        }
         if (!"com.android.systemui".equals(lpp.packageName)) return;
 
         boolean oplus = hookOplus(lpp);
         if (!oplus) hookAosp(lpp);
+        DeskBackHooks.hookSystemUi(lpp);
     }
 
     // ======================= Oplus（这台机器） =======================

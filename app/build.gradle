@@ -11,8 +11,8 @@ android {
         applicationId = 'com.panl.hook.backstyle'
         minSdk = 34
         targetSdk = 37
-        versionCode = 65
-        versionName = '6.5'
+        versionCode = 72
+        versionName = '7.1'
     }
 
     compileOptions {
@@ -26,10 +26,11 @@ android {
 
     signingConfigs {
         backstyle {
-            storeFile = file('../keystore/backstyle.jks')
-            storePassword = 'backstyle'
-            keyAlias = 'backstyle'
-            keyPassword = 'backstyle'
+            def ksPath = project.findProperty('bsKeystore')
+            storeFile = ksPath ? file(ksPath) : file('../keystore/backstyle.jks')
+            storePassword = project.findProperty('bsStorePass') ?: 'backstyle'
+            keyAlias = project.findProperty('bsAlias') ?: 'backstyle'
+            keyPassword = project.findProperty('bsKeyPass') ?: 'backstyle'
         }
     }
 

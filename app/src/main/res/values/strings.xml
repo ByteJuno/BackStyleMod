@@ -1,7 +1,7 @@
 <resources>
     <!-- 默认语言：简体中文 -->
     <string name="app_name">返回样式</string>
-    <string name="desc">把侧滑返回箭头的背景改成竖向小椭圆 / 胶囊（作用于系统界面）</string>
+    <string name="desc">把侧滑返回箭头的背景改成竖向小椭圆 / 胶囊（作用于系统界面、桌面与智能侧边栏）</string>
 
     <!-- 页面标题 -->
     <string name="title_capsule">返回胶囊</string>
@@ -27,13 +27,20 @@
     <string name="desc_sidebar">持续拖动返回手势呼出智能侧边栏</string>
     <string name="label_sidebar_time">长滑时长</string>
 
+    <!-- 额外增强 -->
+    <string name="group_extra">桌面与侧边栏</string>
+    <string name="label_desk_back">桌面也能用返回手势</string>
+    <string name="desc_desk_back">清除桌面焦点下的全屏手势排除区与返回限制（需勾选「桌面」）</string>
+    <string name="label_floatbar_hide">隐藏智能侧边栏浮标</string>
+    <string name="desc_floatbar_hide">收起后不再残留浮标（需勾选「智能侧边栏」）</string>
+
     <!-- 操作 -->
     <string name="group_action">操作</string>
     <string name="hint_realtime">改动会实时写进系统设置，滑一下返回就能看到效果，不用重启。</string>
     <string name="btn_kill_systemui">强制停止系统界面</string>
     <string name="toast_kill_ok">已发送停止指令，系统界面会自动重启</string>
     <string name="toast_kill_fail">执行失败，请确认已授予 root</string>
-    <string name="footer">com.panl.hook.backstyle · 需要在 LSPosed 里启用并勾选「系统界面」</string>
+    <string name="footer">com.panl.hook.backstyle · 需要在 LSPosed 里启用并勾选「系统界面」「桌面」「智能侧边栏」</string>
     <string name="toast_write_fail">写入失败：请确认已授予 root 权限</string>
 
     <!-- 自定义时长 -->

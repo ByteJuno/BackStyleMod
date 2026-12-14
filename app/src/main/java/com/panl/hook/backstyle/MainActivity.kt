@@ -131,6 +131,8 @@ internal object Prefs {
     const val SIDEBAR_MS = "backstyle_pill_sidebar_ms"
     const val SIDEBAR_CUSTOM = "backstyle_pill_sidebar_custom"
     const val ALPHA = "backstyle_pill_alpha"
+    const val DESK_BACK = "backstyle_desk_back"
+    const val FLOATBAR_HIDE = "backstyle_floatbar_hide"
 
     const val DEFAULT_HEIGHT = 3.6f
     const val DEFAULT_WIDTH = 0.68f
@@ -320,6 +322,12 @@ private fun CapsuleBody(
             Prefs.getFloat(ctx, Prefs.BLUR, Prefs.DEFAULT_BLUR).roundToInt().coerceIn(30, 80)
         )
     }
+    var deskBackOn by remember {
+        mutableStateOf(Prefs.getFloat(ctx, Prefs.DESK_BACK, 1f) > 0.5f)
+    }
+    var floatBarHideOn by remember {
+        mutableStateOf(Prefs.getFloat(ctx, Prefs.FLOATBAR_HIDE, 1f) > 0.5f)
+    }
 
     Column(
         modifier
@@ -473,6 +481,31 @@ private fun CapsuleBody(
                     Prefs.put(Prefs.SIDEBAR_CUSTOM, 1)
                     editingTime = false
                 }
+            )
+        }
+
+        PuiGroup(stringResource(R.string.group_extra)) {
+            PuiSwitchRow(
+                icon = PuiIcon.Round,
+                title = stringResource(R.string.label_desk_back),
+                subtitle = stringResource(R.string.desc_desk_back),
+                checked = deskBackOn,
+                onChange = {
+                    deskBackOn = it
+                    Prefs.put(Prefs.DESK_BACK, if (it) 1 else 0)
+                },
+                showDivider = true
+            )
+            PuiSwitchRow(
+                icon = PuiIcon.Glow,
+                title = stringResource(R.string.label_floatbar_hide),
+                subtitle = stringResource(R.string.desc_floatbar_hide),
+                checked = floatBarHideOn,
+                onChange = {
+                    floatBarHideOn = it
+                    Prefs.put(Prefs.FLOATBAR_HIDE, if (it) 1 else 0)
+                },
+                showDivider = false
             )
         }
 
